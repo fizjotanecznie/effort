@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, Montserrat } from "next/font/google";
 import "./globals.css";
@@ -44,7 +45,10 @@ export default function RootLayout({
       lang="pl"
       className={`${montserrat.variable} ${inter.variable} ${instrumentSerif.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
